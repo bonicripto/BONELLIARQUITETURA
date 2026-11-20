@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Office CRM + cash flow data lives in browser localStorage via `src/lib/office/store.ts` (ported as-is from the source app); the `/admin` route renders client-only because it reads browser storage.

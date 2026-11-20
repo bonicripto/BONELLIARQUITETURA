@@ -1,0 +1,7 @@
+[
+ {"capability":"code","source":"Vite+React hash routes","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"design","source":"src/index.css tokens + Google fonts","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"records","source":"browser localStorage (bonelli-escritorio-db-v1)","outcome":"kept as in source","status":"pending","next_action":"user decides whether to move CRM + cash flow to Lovable Cloud"},
+ {"capability":"auth","source":"per-browser master password","outcome":"kept as in source","status":"pending","next_action":"replace with Cloud login if Cloud is enabled"},
+ {"capability":"schema","source":"supabase/migrations/0001_office_crm.sql (never applied)","outcome":"carried over as reference","status":"pending","next_action":"apply on Cloud enable"}
+]
