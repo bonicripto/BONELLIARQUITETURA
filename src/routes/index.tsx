@@ -4,10 +4,18 @@ import PublicSite from "@/components/site/PublicSite";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bonelli Arquitetura — Reforma, Construção e Interiores" },
-      { name: "description", content: "Bonelli Arquitetura — reforma, construção e interiores em Caculé, BA. Chega de projetos iguais! Sua rotina, sua casa." },
-      { property: "og:title", content: "Bonelli Arquitetura — Reforma, Construção e Interiores" },
-      { property: "og:description", content: "Reforma, construção e interiores em Caculé, BA. Sua rotina, sua casa." },
+      { title: "BONELLI ARQUITETURA" },
+      {
+        name: "description",
+        content:
+          "Projetos arquitetônicos e de interiores que transformam necessidades em espaços para viver.",
+      },
+      { property: "og:title", content: "BONELLI ARQUITETURA" },
+      {
+        property: "og:description",
+        content:
+          "Projetos pensados para unir identidade, funcionalidade e uma experiência única em cada espaço.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
