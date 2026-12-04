@@ -58,29 +58,29 @@ export function SiteFooter() {
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-sand/60">Navegação</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <a href="/#projetos" className="hover:underline">
+              <Link to="/" hash="projetos" className="hover:underline">
                 Projetos
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#servicos" className="hover:underline">
+              <Link to="/" hash="servicos" className="hover:underline">
                 Serviços
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#sobre" className="hover:underline">
+              <Link to="/" hash="sobre" className="hover:underline">
                 Sobre
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#metodo" className="hover:underline">
+              <Link to="/" hash="metodo" className="hover:underline">
                 Método
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#contato" className="hover:underline">
+              <Link to="/" hash="contato" className="hover:underline">
                 Contato
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   endAdminSession,
   hasAdminPassword,
@@ -78,9 +79,9 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4">
-      <a href="/" className="mb-6 font-mono text-sm text-brand hover:underline">
+      <Link to="/" className="mb-6 font-mono text-sm text-brand hover:underline">
         ← Voltar ao site
-      </a>
+      </Link>
       <div className="rounded-2xl border border-line bg-panel p-8">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-brand">
           Bonelli Arquitetura
@@ -645,7 +646,7 @@ export default function Admin() {
             </button>
           </nav>
           <div className="flex items-center gap-3">
-            <a href="/" className="text-sm text-muted hover:text-paper">Ver o site</a>
+            <Link to="/" className="text-sm text-muted hover:text-paper">Ver o site</Link>
             <button
               className={btnGhost}
               onClick={() => { endAdminSession(); setUnlocked(false); }}
