@@ -2,13 +2,20 @@ import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import {
+  ADMIN_EMAIL,
   endAdminSession,
+  getAdminEmail,
   hasAdminPassword,
+  isAdminEmail,
   isAdminSession,
-  setAdminPassword,
+  resetAdminCredentials,
+  setAdminCredentials,
+  setAdminEmail,
   startAdminSession,
+  verifyAdminCredentials,
   verifyAdminPassword,
 } from "@/lib/office/auth";
+import { BUDGETS, budgetUrl } from "@/lib/office/budgets";
 import { fmtBRL, fmtDate, monthKeyOf, monthLabel, parseReaisToCentavos, todayISO } from "@/lib/office/format";
 import {
   addClient,
@@ -42,40 +49,101 @@ const btnGhost =
 const btnDanger =
   "rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-bad transition hover:border-bad";
 
-/* ================= Portão: senha-mestra ================= */
+/* ================= Portão: login do administrador (e-mail + senha) ================= */
+
+type GateMode = "setup" | "migrate" | "login" | "reset";
 
 function Gate({ onUnlock }: { onUnlock: () => void }) {
-  const isSetup = !hasAdminPassword();
+  const hasPassword = hasAdminPassword();
+  const hasEmail = getAdminEmail() !== null;
+  const [mode, setMode] = useState<GateMode>(
+    !hasPassword ? "setup" : !hasEmail ? "migrate" : "login",
+  );
+  const [email, setEmail] = useState(ADMIN_EMAIL);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [resetDone, setResetDone] = useState(false);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
+    if (!isAdminEmail(email)) {
+      setError(`Este painel só aceita o e-mail do administrador (${ADMIN_EMAIL}).`);
+      return;
+    }
     if (password.length < 6) {
       setError("A senha precisa ter pelo menos 6 caracteres.");
       return;
     }
     setBusy(true);
     try {
-      if (isSetup) {
+      if (mode === "setup") {
         if (password !== confirm) {
           setError("As senhas não coincidem.");
           return;
         }
-        await setAdminPassword(password);
-      } else if (!(await verifyAdminPassword(password))) {
-        setError("Senha incorreta.");
+        await setAdminCredentials(email, password);
+      } else if (mode === "migrate") {
+        if (!(await verifyAdminPassword(password))) {
+          setError("Senha incorreta.");
+          return;
+        }
+        setAdminEmail(email);
+      } else if (!(await verifyAdminCredentials(email, password))) {
+        setError("E-mail ou senha incorretos.");
         return;
       }
       startAdminSession();
       onUnlock();
+    } catch (err) {
+      if (err instanceof Error && err.message === "email-invalido") {
+        setError(`Este painel só aceita o e-mail do administrador (${ADMIN_EMAIL}).`);
+      } else {
+        setError("Não foi possível entrar. Tente de novo.");
+      }
     } finally {
       setBusy(false);
     }
   }
+
+  function onReset(e: FormEvent) {
+    e.preventDefault();
+    setError("");
+    if (!isAdminEmail(email)) {
+      setError(`Digite o e-mail do administrador (${ADMIN_EMAIL}) para apagar o acesso.`);
+      return;
+    }
+    resetAdminCredentials();
+    setResetDone(true);
+    setPassword("");
+    setConfirm("");
+    setMode("setup");
+  }
+
+  const copy: Record<GateMode, { title: string; text: string; button: string }> = {
+    setup: {
+      title: "Criar acesso do administrador",
+      text: "Primeiro acesso: crie a senha com o e-mail do administrador. A senha é criada aqui, neste navegador — nunca por chat nem por e-mail.",
+      button: "Criar acesso e entrar",
+    },
+    migrate: {
+      title: "Ativar login com e-mail",
+      text: "Sua senha antiga continua valendo. Confirme o e-mail do administrador para ativar o login com e-mail + senha.",
+      button: "Ativar e entrar",
+    },
+    login: {
+      title: "Área do administrador",
+      text: "Entre com o e-mail do administrador e a senha criada no primeiro acesso.",
+      button: "Entrar",
+    },
+    reset: {
+      title: "Apagar o acesso neste navegador",
+      text: "Isso apaga só o acesso (e-mail + senha) neste navegador. Os dados do CRM e do fluxo de caixa deste navegador são mantidos.",
+      button: "Apagar o acesso",
+    },
+  };
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4">
@@ -87,27 +155,42 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
           Bonelli Arquitetura
         </p>
         <h1 className="mt-3 font-display text-2xl font-bold text-paper">
-          {isSetup ? "Criar senha do painel" : "Área do administrador"}
+          {copy[mode].title}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          {isSetup
-            ? "Primeiro acesso: crie a senha-mestra do painel. Ela fica guardada só neste navegador — não esqueça."
-            : "Digite a senha-mestra para entrar no CRM e no fluxo de caixa."}
-        </p>
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <p className="mt-2 text-sm leading-relaxed text-muted">{copy[mode].text}</p>
+        {resetDone && (
+          <p className="mt-3 rounded-lg border border-ok/40 bg-ok/10 px-3 py-2 text-sm text-ok">
+            Acesso apagado. Crie o acesso de novo abaixo.
+          </p>
+        )}
+        <form onSubmit={mode === "reset" ? onReset : onSubmit} className="mt-6 space-y-4">
           <div>
-            <label className={labelCls} htmlFor="adm-pw">Senha</label>
+            <label className={labelCls} htmlFor="adm-email">E-mail do administrador</label>
             <input
-              id="adm-pw"
-              type="password"
+              id="adm-email"
+              type="email"
               className={inputCls}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              placeholder="••••••••"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="username"
+              placeholder={ADMIN_EMAIL}
             />
           </div>
-          {isSetup && (
+          {mode !== "reset" && (
+            <div>
+              <label className={labelCls} htmlFor="adm-pw">Senha</label>
+              <input
+                id="adm-pw"
+                type="password"
+                className={inputCls}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete={mode === "setup" ? "new-password" : "current-password"}
+                placeholder="••••••••"
+              />
+            </div>
+          )}
+          {mode === "setup" && (
             <div>
               <label className={labelCls} htmlFor="adm-pw2">Confirmar senha</label>
               <input
@@ -123,9 +206,31 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
           )}
           {error && <p className="text-sm font-medium text-bad">{error}</p>}
           <button type="submit" disabled={busy} className={`${btnPrimary} w-full disabled:opacity-50`}>
-            {busy ? "Verificando…" : isSetup ? "Criar senha e entrar" : "Entrar"}
+            {busy ? "Verificando…" : copy[mode].button}
           </button>
         </form>
+        <p className="mt-4 text-xs leading-relaxed text-muted">
+          Este login só vale neste navegador — a senha é criada e guardada aqui.
+          Em outro navegador ou aparelho, crie a senha de novo no primeiro acesso.
+        </p>
+        {mode === "login" && (
+          <button
+            type="button"
+            className="mt-2 text-sm text-brand hover:underline"
+            onClick={() => { setError(""); setMode("reset"); }}
+          >
+            Esqueci a senha
+          </button>
+        )}
+        {mode === "reset" && (
+          <button
+            type="button"
+            className="mt-2 text-sm text-brand hover:underline"
+            onClick={() => { setError(""); setMode(hasPassword ? "login" : "setup"); }}
+          >
+            Voltar ao login
+          </button>
+        )}
       </div>
     </div>
   );
@@ -608,11 +713,84 @@ function filtersuffix(projectFilter: string): string {
   return projectFilter === "todos" ? "" : " para este projeto";
 }
 
+/* ================= Orçamentos ================= */
+
+function BudgetsSection() {
+  return (
+    <div>
+      <div className="rounded-2xl border border-line bg-panel p-6">
+        <h2 className="font-display text-xl font-bold text-paper">Páginas publicadas</h2>
+        <p className="mt-1 text-sm leading-relaxed text-muted">
+          Os orçamentos vivem como páginas do próprio site, em /orcamento/&lt;cliente&gt;.
+          Elas não aparecem no menu público: o cliente só chega pelo link direto que o
+          Vítor manda. No aceite, o cliente escolhe os projetos e a forma de pagamento
+          e o checkout é gerado na hora, pela API do InfinitePay.
+        </p>
+        <div className="mt-4 space-y-3">
+          {BUDGETS.map((b) => (
+            <div key={b.id} className="rounded-xl border border-line bg-ink p-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <p className="font-display text-lg font-bold text-paper">{b.cliente}</p>
+                  <p className="text-sm text-muted">
+                    {b.titulo} · {b.mes} · validade de {b.validade}
+                  </p>
+                </div>
+                <a className={btnGhost} href={budgetUrl(b.slug)} target="_blank" rel="noreferrer">
+                  Abrir a página do cliente ↗
+                </a>
+              </div>
+              <ul className="mt-3 space-y-1 text-sm text-muted">
+                {b.servicos.map((s) => (
+                  <li key={s.nome}>
+                    {s.nome}: <span className="text-paper">{fmtBRL(s.valorCartaoCentavos)} no cartão</span>
+                    {" · "}
+                    <span className="text-paper">{fmtBRL(s.valorVistaCentavos)} à vista no Pix</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 font-mono text-xs text-muted">
+                {b.pagamento === "dinamico"
+                  ? `Pagamento: checkout dinâmico via InfinitePay (handle ${b.handle}) — o aceite gera o link na hora.`
+                  : "Pagamento: não configurado — o botão do aceite avisa que o link ainda será inserido."}
+                {b.parcelas ? ` Parcelamento: ${b.parcelas}.` : ""}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="rounded-2xl border border-line bg-panel p-6">
+          <h2 className="font-display text-lg font-bold text-paper">Como criar um novo orçamento</h2>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-muted">
+            <li>O Vítor faz o briefing com o Baldo (entrevista, por voz ou texto).</li>
+            <li>O Baldo monta a proposta no padrão de 8 seções e publica a página em /orcamento/&lt;cliente&gt;.</li>
+            <li>O Vítor manda o link direto ao cliente — sem expor a lista de clientes no site.</li>
+          </ol>
+          <p className="mt-3 text-sm text-muted">
+            O editor/criador continua na plataforma da Muse; aqui no painel fica a visão
+            do administrador: páginas publicadas, valores e pagamento.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-line bg-panel p-6">
+          <h2 className="font-display text-lg font-bold text-paper">Em breve: portal do cliente</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Depois da assinatura, o cliente terá a própria conta para acompanhar o andamento
+            do projeto. A arquitetura já está pronta (mesmos dados do orçamento + login por
+            e-mail); a conta do cliente ainda não entra — só o acesso do administrador, aqui.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ================= App do admin ================= */
 
 export default function Admin() {
   const [unlocked, setUnlocked] = useState(() => isAdminSession());
-  const [tab, setTab] = useState<"crm" | "caixa">("crm");
+  const [tab, setTab] = useState<"crm" | "caixa" | "orcamentos">("crm");
   const db = useDB();
 
   if (!unlocked) {
@@ -644,8 +822,15 @@ export default function Admin() {
             >
               Fluxo de caixa
             </button>
+            <button
+              onClick={() => setTab("orcamentos")}
+              className={`rounded-lg px-4 py-2 text-sm font-bold transition ${tab === "orcamentos" ? "bg-brand text-ink" : "text-muted hover:text-paper"}`}
+            >
+              Orçamentos ({BUDGETS.length})
+            </button>
           </nav>
           <div className="flex items-center gap-3">
+            <span className="hidden font-mono text-xs text-muted sm:inline">{ADMIN_EMAIL}</span>
             <Link to="/" className="text-sm text-muted hover:text-paper">Ver o site</Link>
             <button
               className={btnGhost}
@@ -671,7 +856,7 @@ export default function Admin() {
               <ProjectsSection />
             </div>
           </>
-        ) : (
+        ) : tab === "caixa" ? (
           <>
             <h1 className="font-display text-2xl font-bold">Fluxo de caixa</h1>
             <p className="mt-1 text-sm text-muted">
@@ -680,6 +865,16 @@ export default function Admin() {
             </p>
             <div className="mt-6">
               <CashFlow />
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 className="font-display text-2xl font-bold">Orçamentos</h1>
+            <p className="mt-1 text-sm text-muted">
+              Gestor dos orçamentos: páginas publicadas, valores e pagamento.
+            </p>
+            <div className="mt-6">
+              <BudgetsSection />
             </div>
           </>
         )}
