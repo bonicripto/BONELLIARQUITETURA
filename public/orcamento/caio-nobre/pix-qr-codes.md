@@ -53,4 +53,4 @@ Valores: base 580 → Pix 15% = 493,00.
   botão de copiar que copia o código completo.
 - Cartão continua como link de pagamento; à vista é só por esses QRs fixos.
 
-- ATENÇÃO (2026-12-10 ~11:46): o link de checkout do combo no cartão ainda é o antigo, de R$ 1.160 — precisa ser recriado no InfinitePay por R$ 1.044,00 antes de enviar a proposta ao Caio.
+- RESOLVIDO (2026-12-10 ~11:52): link do combo no cartão recriado via API do Checkout Integrado (POST /links, handle brabalab, sem chave — só handle + items; preço em centavos 104400), conferido na página do checkout (104400 + descrição). Novo link no cfg.linksCartao.combo. O antigo de R$ 1.160 foi substituído.
