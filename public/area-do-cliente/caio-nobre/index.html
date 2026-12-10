@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do Cliente — Caio Nobre · Bonelli Arquitetura</title>
+<link rel="icon" href="/BONELLIARQUITETURA/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/BONELLIARQUITETURA/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe7; --panel:#fffdf8; --ink:#1b1a17; --muted:#6f6a60; --line:#e3dccd;
+  --field:#fff; --accent:#1b1a17; --ok:#1c6b3c; --ok-soft:#e4f2e8; --warn:#9a5b00; --warn-soft:#fbf1dd;
+  --chip:#efe9db; --shadow:0 10px 30px rgba(27,26,23,.08);
+}
+[data-theme="dark"]{
+  --bg:#161513; --panel:#201e1b; --ink:#f2efe8; --muted:#a8a294; --line:#35322c;
+  --field:#262420; --accent:#f2efe8; --ok:#5fc98a; --ok-soft:#1e3325; --warn:#e0a84e; --warn-soft:#33291a;
+  --chip:#2b2823; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+
+/* ---------- topo ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;letter-spacing:.06em;line-height:1;text-decoration:none}
+.brand small{display:block;font-family:Manrope,sans-serif;font-size:9px;font-weight:800;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.topbar .spacer{flex:1}
+.demo-badge{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:5px 10px}
+.icon-btn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.icon-btn:hover{border-color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+.hidden{display:none!important}
+
+/* ---------- login ---------- */
+.login-card{max-width:440px;margin:48px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:36px 32px;text-align:center}
+.login-mark{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700}
+.login-card h1{font-family:"Cormorant Garamond",serif;font-size:30px;margin:0 0 6px}
+.login-card p{color:var(--muted);margin:0 0 24px;font-size:15px}
+.field{margin-bottom:14px;text-align:left}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:16px}
+.field input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px}
+.btn:active{transform:translateY(1px)}
+.login-note{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.login-note b{color:var(--ink)}
+
+/* ---------- painel ---------- */
+.greet{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;margin:8px 0 2px}
+.greet-sub{color:var(--muted);font-size:15px;margin:0 0 24px}
+.greet-sub b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.card .big{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;line-height:1.1}
+.card .desc{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.5}
+.progress-num{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:700;line-height:1}
+.bar{height:10px;border-radius:999px;background:var(--chip);overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;width:40%;background:var(--ok);border-radius:999px}
+.bar-note{font-size:13px;color:var(--muted)}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.section h2{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:0}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--muted);background:var(--panel)}
+li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+li.now .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps .t{font-weight:700;font-size:15px}
+.steps .d{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.tag{flex:none;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px;margin-left:auto;white-space:nowrap}
+.tag.done{background:var(--ok-soft);color:var(--ok)}
+.tag.now{background:var(--ink);color:var(--bg)}
+.tag.next{background:var(--chip);color:var(--muted)}
+.timeline{display:flex;gap:0;overflow-x:auto;padding-bottom:4px}
+.slot{flex:1;min-width:120px;border-top:3px solid var(--line);padding:10px 10px 0 0;margin-right:10px}
+.slot.on{border-top-color:var(--ok)}
+.slot.next{border-top-color:var(--ink)}
+.slot .per{font-size:12px;font-weight:800;letter-spacing:.04em}
+.slot .st{font-size:13px;color:var(--muted);margin-top:2px}
+.serv-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.serv-row:first-of-type{border-top:0;padding-top:0}
+.serv-row .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.serv-row .t{font-weight:700;font-size:15px}
+.serv-row .d{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border:0;border-radius:14px;background:#1faa55;color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.wa-btn:active{transform:translateY(1px)}
+.foot{margin-top:26px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.foot a{font-weight:700}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/BONELLIARQUITETURA/">BONELLI<small>Arquitetura</small></a>
+    <span class="demo-badge">Demonstração</span>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="themeBtn" type="button">Tema escuro</button>
+    <button class="icon-btn hidden" id="logoutBtn" type="button">Sair</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ LOGIN ============ -->
+  <section id="loginView">
+    <div class="login-card">
+      <div class="login-mark">B</div>
+      <h1>Área do Cliente</h1>
+      <p>Acompanhe o andamento do seu projeto.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="doc">CPF ou CNPJ</label>
+          <input id="doc" inputmode="numeric" autocomplete="off" value="111.222.333-44">
+        </div>
+        <div class="field">
+          <label for="pwd">Senha</label>
+          <input id="pwd" type="password" autocomplete="off" value="demonstracao">
+        </div>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+      <p class="login-note"><b>Demonstração:</b> o login ainda não é real — é só tocar em Entrar para ver o painel. A senha de verdade vem depois, com o acesso por cliente.</p>
+    </div>
+  </section>
+
+  <!-- ============ PAINEL ============ -->
+  <section id="dashView" class="hidden">
+    <h1 class="greet">Olá, Caio Nobre.</h1>
+    <p class="greet-sub">Projeto: <b>Fachada + Acompanhamento — Nobre Tolentino Contabilidade</b></p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Etapa atual</h2>
+        <div class="big">Desenvolvimento</div>
+        <p class="desc">Elevação frontal da fachada com detalhamento e indicação de materiais.</p>
+      </div>
+      <div class="card">
+        <h2>Progresso</h2>
+        <div class="progress-num">40%</div>
+        <div class="bar"><i></i></div>
+        <div class="bar-note">2 de 5 etapas concluídas</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Entrega prevista — Fachada</h2>
+        <div class="big">17 de dezembro</div>
+        <p class="desc">5 dias úteis após o aceite. Faltam 5 dias úteis.</p>
+      </div>
+      <div class="card">
+        <h2>Próximas reuniões</h2>
+        <div class="big">Nenhuma agendada</div>
+        <p class="desc">Quando marcar, aparece aqui com data e horário.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Cronograma — Fachada</h2>
+      <ul class="steps">
+        <li class="done"><span class="dot">✓</span><div><div class="t">Levantamento</div><div class="d">Foto, referência e visita ao local.</div></div><span class="tag done">Concluída</span></li>
+        <li class="done"><span class="dot">✓</span><div><div class="t">Estudo</div><div class="d">Composição da fachada e identidade do escritório, separada da casa.</div></div><span class="tag done">Concluída</span></li>
+        <li class="now"><span class="dot">3</span><div><div class="t">Desenvolvimento</div><div class="d">Elevação frontal com detalhamento e indicação de materiais.</div></div><span class="tag now">Em andamento</span></li>
+        <li><span class="dot">4</span><div><div class="t">Revisões</div><div class="d">Ajustes conforme o retorno do cliente.</div></div><span class="tag next">A seguir</span></li>
+        <li><span class="dot">5</span><div><div class="t">Aprovação e entrega</div><div class="d">Elevação final entregue na área de arquivos.</div></div><span class="tag next">A seguir</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Linha do tempo</h2>
+      <div class="timeline">
+        <div class="slot on"><div class="per">10 – 11 dez</div><div class="st">Em andamento</div></div>
+        <div class="slot next"><div class="per">12 – 15 dez</div><div class="st">A seguir</div></div>
+        <div class="slot"><div class="per">16 – 17 dez</div><div class="st">A seguir</div></div>
+        <div class="slot"><div class="per">17 dez</div><div class="st">Entrega</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Seus serviços</h2>
+      <div class="serv-row"><span class="n">1</span><div><div class="t">Projeto de fachada</div><div class="d">Elevação frontal com detalhamento e materiais. Entrega em 5 dias úteis.</div></div></div>
+      <div class="serv-row"><span class="n">2</span><div><div class="t">Acompanhamento de interiores</div><div class="d">3 visitas por semana, diligência com fornecedores e relatório semanal. Pagamento semanal via Pix.</div></div></div>
+    </div>
+
+    <div class="section">
+      <h2>Arquivos</h2>
+      <div class="empty">Os arquivos ficam disponíveis aqui na entrega.<br>Nenhum arquivo liberado ainda.</div>
+    </div>
+
+    <a class="wa-btn" href="https://wa.me/5577988690521?text=Ol%C3%A1%2C%20V%C3%ADtor!%20Estou%20acompanhando%20meu%20projeto%20na%20%C3%A1rea%20do%20cliente." target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+
+    <p class="foot">Bonelli Arquitetura · Vítor Bonelli<br><a href="/BONELLIARQUITETURA/orcamento/caio-nobre/">Ver minha proposta</a> · <a href="/BONELLIARQUITETURA/">bonelliarquitetura.com</a></p>
+  </section>
+</main>
+
+<script>
+var root=document.documentElement;
+var themeBtn=document.getElementById('themeBtn');
+function setTheme(t){root.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'Tema claro':'Tema escuro';try{localStorage.setItem('bonelli-portal-theme',t)}catch(e){}}
+try{var saved=localStorage.getItem('bonelli-portal-theme');if(saved){setTheme(saved)}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){setTheme('dark')}}catch(e){}
+themeBtn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+var loginView=document.getElementById('loginView'),dashView=document.getElementById('dashView'),logoutBtn=document.getElementById('logoutBtn');
+document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();loginView.classList.add('hidden');dashView.classList.remove('hidden');logoutBtn.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})});
+logoutBtn.addEventListener('click',function(){dashView.classList.add('hidden');loginView.classList.remove('hidden');logoutBtn.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
