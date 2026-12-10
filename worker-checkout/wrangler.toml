@@ -1,0 +1,6 @@
+# Bonelli Arquitetura — checkout travado da InfinitePay (Cloudflare Worker)
+# Deploy: wrangler deploy  (ver README.md — o segredo INFINITE_PAY_API_KEY é
+# configurado com `wrangler secret put INFINITE_PAY_API_KEY`, nunca neste arquivo)
+name = "bonelli-checkout"
+main = "src/index.ts"
+compatibility_date = "2026-12-09"

@@ -1,0 +1,51 @@
+--- a/public/orcamento/posto-w3/index.html
++++ b/public/orcamento/posto-w3/index.html
+@@ -236,11 +236,16 @@
+       r.addEventListener("change",function(){ resumoAceite(); precos(); s(); });
+     });
+     if(n&&c){ n.addEventListener("input",s); c.addEventListener("change",s); }
++    // Checkout travado: o link nasce no Worker (Cloudflare), nunca direto
++    // na InfinitePay. TODO: trocar <SUBDOMINIO> pela URL real após o deploy
++    // do Worker (ver worker-checkout/README.md).
++    var CHECKOUT_API_URL="https://bonelli-checkout.<SUBDOMINIO>.workers.dev/criar-checkout";
+     if(b) b.addEventListener("click",function(){
+       var t=totals();
+       var formaEl=document.querySelector('input[name="forma-pagamento"]:checked');
+       var method=formaEl?formaEl.value:"pix";
+-      var total=method==="pix"?t.pix:t.cartao;
++      var total=t.cartao; // SEMPRE o preço cheio no cartão: o desconto do Pix
++      // é aplicado pela InfinitePay no servidor (options.discounts), nunca aqui.
+       var errEl=document.getElementById("pay-error"), msg=document.getElementById("accepted-msg");
+       function fail(detail){
+         b.disabled=false; b.textContent="Ir para o pagamento"; b.setAttribute("aria-disabled","false");
+@@ -254,12 +259,16 @@
+       if(errEl){ errEl.classList.remove("show"); errEl.textContent=""; }
+       b.disabled=true; b.textContent="Gerando checkout…"; b.setAttribute("aria-disabled","true");
+       var metodo=method==="pix"?"à vista no Pix":"cartão de crédito em 1x";
++      // O Worker cria o link travado: "cartao" nasce sem Pix; "pix" nasce no
++      // preço cheio com 15% de desconto aplicado pela InfinitePay só no Pix.
+       var payload={
+         handle:cfg.handle,
+         order_nsu:(cfg.clienteSlug||"orcamento")+"-"+t.items.map(function(p){return slugify(p.nome);}).join("+")+"-"+method+"-"+Date.now(),
+-        items:[{description:t.items.map(function(p){return p.nome;}).join(" + ")+" — "+metodo,price:Math.round(total*100),quantity:1}]
++        description:t.items.map(function(p){return p.nome;}).join(" + ")+" — "+metodo,
++        amountCentavos:Math.round(total*100),
++        method:method
+       };
+-      fetch("https://api.checkout.infinitepay.io/links",{
++      fetch(CHECKOUT_API_URL,{
+         method:"POST",
+         headers:{"Content-Type":"application/json"},
+         body:JSON.stringify(payload)
+@@ -270,9 +279,10 @@
+         });
+       }).then(function(url){
+         if(msg){
++          var valorPago=method==="pix"?Math.round(total*85)/100:total;
+           msg.textContent="Aceite registrado nesta página: "+n.value.trim()+" confirmou "
+             +t.items.map(function(p){return "\u201C"+p.nome+"\u201D";}).join(" e ")
+-            +", com pagamento "+metodo+" ("+brl(total)+"), em "+new Date().toLocaleString("pt-BR")
++            +", com pagamento "+metodo+" ("+brl(valorPago)+"), em "+new Date().toLocaleString("pt-BR")
+             +". Checkout gerado — você está sendo direcionado ao pagamento.";
+           msg.classList.add("show");
+         }
