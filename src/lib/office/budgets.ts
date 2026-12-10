@@ -67,6 +67,23 @@ export const BUDGETS: Budget[] = [
     pagamento: "dinamico",
     handle: "brabalab",
   },
+  {
+    id: "caio-nobre",
+    cliente: "Caio Nobre",
+    slug: "caio-nobre",
+    titulo: "Projeto de Fachada + Acompanhamento de Obra de Interiores",
+    mes: "Dezembro de 2026",
+    validade: "14 dias úteis",
+    servicos: [
+      { nome: "Projeto de Fachada", valorCartaoCentavos: 58000, valorVistaCentavos: 49300 },
+      { nome: "Acompanhamento de Obra", valorCartaoCentavos: 58000, valorVistaCentavos: 49300 },
+    ],
+    // Pix é QR fixo (não gateway); cartão: link enviado pelo Vítor após o
+    // aceite — o checkout do gateway não desliga o Pix pelo navegador
+    // (options.payment_methods_enabled exige API Key no servidor).
+    pagamento: "dinamico",
+    handle: "brabalab",
+  },
 ];
 
 /** URL pública da página do cliente (respeita o base do build). */
