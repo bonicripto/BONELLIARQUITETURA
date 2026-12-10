@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Office CRM + cash flow data lives in browser localStorage via `src/lib/office/store.ts` (ported as-is from the source app); the `/admin` route renders client-only because it reads browser storage.
+- GitHub Pages serve de `docs/` (deploy from branch, main, /docs) — as páginas de orçamento existem em `public/orcamento/` E em `docs/orcamento/`; ao editar uma proposta, aplicar a mesma mudança nas DUAS cópias e commitar, senão o ar não muda.
