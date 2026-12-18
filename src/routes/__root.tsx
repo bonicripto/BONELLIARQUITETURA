@@ -81,11 +81,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bonelli Arquitetura" },
-      { name: "description", content: "Reforma, construção e interiores em Caculé, BA." },
+      { title: "Bonelli Arquitetura — Arquiteto em Caculé, BA" },
+      {
+        name: "description",
+        content:
+          "Bonelli Arquitetura, escritório de arquiteto em Caculé, BA: projetos arquitetônicos, interiores e visualização 3D.",
+      },
       { name: "author", content: "Bonelli Arquitetura" },
-      { property: "og:title", content: "Bonelli Arquitetura" },
-      { property: "og:description", content: "Reforma, construção e interiores em Caculé, BA." },
+      { property: "og:title", content: "Bonelli Arquitetura — Arquiteto em Caculé, BA" },
+      {
+        property: "og:description",
+        content:
+          "Bonelli Arquitetura, escritório de arquiteto em Caculé, BA: projetos arquitetônicos, interiores e visualização 3D.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -100,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap",
       },
-      // import.meta.env.BASE_URL é "/" na Lovable e "/bonelli-arquitetura-ad228164/"
+      // import.meta.env.BASE_URL é "/" na Lovable e "/BONELLIARQUITETURA/"
       // no GitHub Pages — o favicon tem que acompanhar a base, senão dá 404.
       { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, type: "image/x-icon" },
     ],

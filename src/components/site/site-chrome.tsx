@@ -1,5 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { INSTAGRAM_URL, WHATSAPP_LINK, WHATSAPP_NUMBER } from "@/lib/site/whatsapp";
+import {
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  OFFICE_ADDRESS,
+  WHATSAPP_LINK,
+  WHATSAPP_NUMBER,
+} from "@/lib/site/whatsapp";
 import SupportChat from "./support-chat";
 
 /* Menu interno (rotas) + botão WhatsApp — igual ao da versão Base44. */
@@ -50,8 +56,8 @@ export function SiteFooter() {
         <div>
           <p className="font-editorial text-2xl font-semibold tracking-wide">BONELLI ARQUITETURA</p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand/70">
-            Projetos arquitetônicos e de interiores que transformam necessidades em espaços para
-            viver.
+            Escritório de arquiteto em Caculé, BA. Projetos arquitetônicos e de interiores que
+            transformam necessidades em espaços para viver.
           </p>
         </div>
         <div>
@@ -94,9 +100,10 @@ export function SiteFooter() {
             </li>
             <li>
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="hover:underline">
-                Instagram
+                Instagram — {INSTAGRAM_HANDLE}
               </a>
             </li>
+            <li>{OFFICE_ADDRESS}</li>
           </ul>
         </div>
       </div>

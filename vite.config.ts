@@ -10,7 +10,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // TOMADA TOTAL fora da Lovable (ordem do Vítor, 04/12): build estático para o
-// GitHub Pages (https://bonicripto.github.io/bonelli-arquitetura-ad228164/).
+// GitHub Pages (https://bonicripto.github.io/BONELLIARQUITETURA/).
 // Só ativa com PAGES_BUILD=1 — o build da Lovable NÃO define essa variável,
 // então nada muda por lá: mesmo base "/", mesmo SSR Cloudflare de sempre.
 const pagesBuild = process.env.PAGES_BUILD === "1";
@@ -24,7 +24,7 @@ export default defineConfig({
     // gerando o bundle do servidor, mas o que é publicado é só o estático).
     ...(pagesBuild ? { prerender: { enabled: true } } : {}),
   },
-  // Pages: o site vive em /bonelli-arquitetura-ad228164/ — sem isto os assets
+  // Pages: o site vive em /BONELLIARQUITETURA/ — sem isto os assets
   // saem como /assets/... e dão 404. O basepath do router deriva daqui.
-  ...(pagesBuild ? { vite: { base: "/bonelli-arquitetura-ad228164/" } } : {}),
+  ...(pagesBuild ? { vite: { base: "/BONELLIARQUITETURA/" } } : {}),
 });

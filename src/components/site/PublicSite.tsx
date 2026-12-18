@@ -1,11 +1,11 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { INSTAGRAM_URL, WHATSAPP_LINK } from "@/lib/site/whatsapp";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_LINK } from "@/lib/site/whatsapp";
 import { PublicPage } from "./site-chrome";
 
-/* Página inicial — réplica fiel da versão Base44 do Vítor.
-   Textos exatos do inventário; onde a versão dele está vazia (portfólio,
-   depoimentos, foto do Sobre, estatísticas), o vazio é replicado com o
-   mesmo aviso, sem inventar projetos, depoimentos ou números. */
+/* Página inicial — réplica da versão Base44 do Vítor, com os ajustes de
+   SEO local de 17/12/2026 (busca "arquiteto Caculé"): título, primeira
+   frase e rodapé com endereço público autorizado. Os avisos de rascunho
+   foram removidos sem inventar projetos, depoimentos ou números. */
 
 const SECTION_LABEL = "text-xs font-bold uppercase tracking-[0.3em] text-stone-text";
 
@@ -13,14 +13,14 @@ function Hero() {
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-stone-text">
-        Bonelli Arquitetura — Caculé · BA
+        Bonelli Arquitetura — Arquiteto em Caculé, BA
       </p>
       <h1 className="mt-6 font-editorial text-7xl font-light leading-none tracking-wide text-ink2 sm:text-8xl">
         SALA
       </h1>
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-text">
-        Projetos pensados para unir identidade, funcionalidade e uma experiência única em cada
-        espaço.
+        Escritório de arquiteto em Caculé, BA, com projetos pensados para unir identidade,
+        funcionalidade e uma experiência única em cada espaço.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <a
@@ -68,29 +68,6 @@ function Hero() {
   );
 }
 
-const STATS: { label: string }[] = [
-  { label: "Projetos desenvolvidos" },
-  { label: "Cidades atendidas" },
-  { label: "Projetos residenciais e comerciais" },
-];
-
-function Stats() {
-  return (
-    <section className="border-y border-line-sand bg-sand-2/60">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-center sm:grid-cols-3 sm:px-6">
-        {STATS.map((s) => (
-          <div key={s.label}>
-            <p className="font-editorial text-3xl font-light italic text-stone-text">EDITÁVEL</p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink2-soft">
-              {s.label}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Projects() {
   return (
     <section id="projetos" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6">
@@ -102,8 +79,18 @@ function Projects() {
         Arquitetura desenvolvida a partir das necessidades, possibilidades e identidade de cada
         cliente.
       </p>
-      <p className="mt-10 rounded-xl border border-dashed border-line-sand bg-sand-3 px-6 py-10 text-center text-sm leading-relaxed text-stone-text">
-        Projetos em breve. Cadastre-os no painel (Admin → Projetos).
+      <p className="mt-10 rounded-xl border border-line-sand bg-sand-3 px-6 py-10 text-center text-sm leading-relaxed text-stone-text">
+        Cada projeto é desenvolvido a partir da rotina, do espaço e das possibilidades de cada
+        cliente. Acompanhe o trabalho do escritório no Instagram{" "}
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-ink2 underline"
+        >
+          {INSTAGRAM_HANDLE}
+        </a>{" "}
+        e converse sobre o seu projeto pelo WhatsApp.
       </p>
     </section>
   );
@@ -169,9 +156,13 @@ function About() {
           <p className="mt-8 font-editorial text-xl font-medium text-ink2">Vitor Bonelli</p>
           <p className="text-sm text-stone-text">Arquiteto e Urbanista</p>
         </div>
-        <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-dashed border-line-sand bg-sand-3 px-6 text-center">
-          <p className="text-sm leading-relaxed text-stone-text">
-            Imagem em configuração (Admin → Editar Site → Imagens)
+        <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-line-sand bg-sand-3 px-6 text-center">
+          <p className="font-editorial text-3xl font-medium text-ink2">Vitor Bonelli</p>
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.25em] text-stone-text">
+            Arquiteto e Urbanista
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-stone-text">
+            Bonelli Arquitetura — Caculé, BA
           </p>
         </div>
       </div>
@@ -234,23 +225,6 @@ function Method() {
   );
 }
 
-function Testimonials() {
-  return (
-    <section className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
-      <p className={SECTION_LABEL}>Experiências</p>
-      <h2 className="mx-auto mt-4 max-w-2xl font-editorial text-4xl font-medium leading-tight sm:text-5xl">
-        O que nossos clientes dizem.
-      </h2>
-      <p className="mx-auto mt-4 max-w-xl leading-relaxed text-stone-text">
-        Em breve, depoimentos reais de clientes ocuparão este espaço.
-      </p>
-      <p className="mx-auto mt-8 inline-block rounded-full border border-dashed border-line-sand bg-sand-3 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-stone-text">
-        Cadastre em Admin → Depoimentos
-      </p>
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <section
@@ -281,7 +255,7 @@ function Contact() {
           rel="noreferrer"
           className="font-semibold text-ink2 underline"
         >
-          Instagram
+          Instagram {INSTAGRAM_HANDLE}
         </a>
       </p>
     </section>
@@ -293,12 +267,10 @@ export default function PublicSite() {
     <PublicPage>
       <main>
         <Hero />
-        <Stats />
         <Projects />
         <Services />
         <About />
         <Method />
-        <Testimonials />
         <Contact />
       </main>
     </PublicPage>
